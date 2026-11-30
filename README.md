@@ -12,14 +12,15 @@ All of these live in `js/config.js`:
 | `WHATSAPP_NUMBER` | The club's WhatsApp (digits only, e.g. `971547775023`). Offered as a backup if a join request ever fails to send. |
 | `APP_STORE_URL` | The App Store link. Until then the button is a greyed-out placeholder. |
 | `GOOGLE_PLAY_URL` | The Google Play link. Same as above. |
-| `UMAMI_WEBSITE_ID` | Optional visitor statistics from cloud.umami.is (free, no cookies). Counts visits, `join-open` and `join-sent`. Add a line about it to both privacy pages before switching it on. |
+| `GA_MEASUREMENT_ID` | Google Analytics 4 Measurement ID (starts with `G-`). Empty means no analytics and no cookie banner. With an ID, visitors see a cookie banner and GA only loads if they accept. Counts visits plus `join_open` and `join_sent`. Mention it in both privacy pages. |
 
 ## Where things are
 
 - `index.html` — all the page text. Elements carry `data-i18n` keys ready for a language switcher.
 - `css/style.css` — colours, type and layout. The palette is at the top under `:root`.
 - `js/scene.js` — the gold particle scene (globe, flight arcs, Dubai at night, logo) and the gold scanner lines behind the whole page.
-- `js/main.js` — loader, smooth scrolling, scroll story, reveals and the optional visitor statistics.
+- `js/main.js` — loader, smooth scrolling, scroll story and reveals.
+- `js/consent.js` — the cookie banner and Google Analytics. Only active when `GA_MEASUREMENT_ID` is set.
 - `js/form.js` — the join questionnaire. The industry list is at the top. Answers are sent to Formspree.
 - `js/i18n.js` — the Hungarian translation. Every English sentence on the page and its Hungarian version. If you change English text in `index.html`, change the matching line here too, or that sentence stays in English on the Hungarian site.
 - `assets/img` — compressed photos, the wordmark and favicon.
@@ -36,7 +37,7 @@ Add `?quality=high` or `?quality=low` to the address to force one or the other.
 
 ## Updating files after launch
 
-The CSS and script links in `index.html`, `js/main.js` and `js/form.js` end in `?v=4.9`. When you change those files, raise the number (e.g. `?v=5.0`) so visitors get the new version instead of an old saved copy.
+The CSS and script links in `index.html`, `js/main.js`, `js/form.js` and `js/consent.js` end in `?v=5.0`. When you change those files, raise the number (e.g. `?v=5.1`) so visitors get the new version instead of an old saved copy.
 
 Do not upload the `.claude` folder; it is only for local previewing.
 

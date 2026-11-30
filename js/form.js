@@ -2,9 +2,10 @@
 // Owns a business  -> industry -> company -> country -> name -> phone
 // Not yet          -> country -> name -> phone
 
-import { CONFIG } from './config.js?v=4.9';
+import { CONFIG } from './config.js?v=5.0';
 import { COUNTRIES as COUNTRIES_EN } from './countries.js';
-import { LANG, t } from './i18n.js?v=4.9';
+import { LANG, t } from './i18n.js?v=5.0';
+import { track } from './consent.js?v=5.0';
 
 // Country names in the visitor's language (Hungarian names come from the browser).
 const COUNTRIES = (() => {
@@ -14,9 +15,6 @@ const COUNTRIES = (() => {
   return COUNTRIES_EN.map((c) => { let n = c.n; try { n = dn.of(c.c) || c.n; } catch (e) { /* keep English */ } return { ...c, n }; })
     .sort((a, b) => a.n.localeCompare(b.n, 'hu'));
 })();
-
-// Counts a step in the visitor statistics, when they are switched on in config.js.
-const track = (name) => { try { window.umami && window.umami.track(name); } catch (e) { /* stats are optional */ } };
 
 const INDUSTRIES = [
   'Technology', 'Real Estate', 'Finance & Investment', 'Trading & Retail', 'E-commerce', 'Hospitality & Tourism',
@@ -195,7 +193,7 @@ export function initJoin({ onOpen, onClose } = {}) {
         body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error(`Formspree ${res.status}`);
-      track('join-sent');
+      track('join_sent');
       document.getElementById('doneName').textContent = ', ' + data.name.split(/\s+/)[0];
       show('done');
     } catch (e) {
@@ -264,7 +262,7 @@ export function initJoin({ onOpen, onClose } = {}) {
     document.body.classList.add('is-locked');
     requestAnimationFrame(() => dialog.classList.add('is-open'));
     show(current === 'done' ? 'done' : current);
-    track('join-open');
+    track('join_open');
     onOpen && onOpen();
   }
   function close() {

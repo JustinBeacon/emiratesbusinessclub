@@ -15,7 +15,8 @@ export const CONFIG = {
   APP_STORE_URL: '',
   GOOGLE_PLAY_URL: '',
 
-  // 4) Visitor statistics (Umami, free and cookie-free). Paste the Website ID from
-  //    cloud.umami.is here. Empty means no tracking. Mention it in both privacy pages first.
-  UMAMI_WEBSITE_ID: '',
+  // 4) Google Analytics 4. Paste the Measurement ID (starts with "G-") here.
+  //    Empty means no analytics and no cookie banner. With an ID, visitors are asked first
+  //    and Google Analytics only loads if they accept.
+  GA_MEASUREMENT_ID: '',
 };

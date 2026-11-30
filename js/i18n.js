@@ -163,6 +163,10 @@ const HU = {
   'Contact': 'Kapcsolat',
   'Legal': 'Jogi információk',
   'Privacy Policy': 'Adatvédelmi tájékoztató',
+  'Cookie settings': 'Sütibeállítások',
+  'We use cookies from Google Analytics to understand how visitors use the site. They are only set if you accept.': 'A Google Analytics sütijeivel mérjük, hogyan használják a látogatók az oldalt. Csak akkor kerülnek a gépedre, ha elfogadod.',
+  'Accept': 'Elfogadom',
+  'Decline': 'Elutasítom',
   'Terms of Service': 'Felhasználási feltételek',
   '1006 International Business Tower<br>Business Bay, Dubai, UAE': '1006 International Business Tower<br>Business Bay, Dubai, Egyesült Arab Emírségek',
   '© 2026 Emirates Business Club. All rights reserved.': '© 2026 Emirates Business Club. Minden jog fenntartva.',
@@ -281,7 +285,7 @@ export function applyLang() {
   });
   // The header button is short on phones ("Csatlakozz"), full on wider screens.
   const navJoin = document.querySelector('.nav .btn');
-  if (navJoin) navJoin.innerHTML = 'Csatlakozz<span class="nav__more"> ingyen</span>';
+  if (navJoin) navJoin.innerHTML = 'Csatlakozz<span class="nav__more">&nbsp;ingyen</span>';
   // Labels, placeholders, photo descriptions and the instrument-panel captions.
   document.querySelectorAll(ATTRS.map((a) => `[${a}]`).join(',')).forEach((el) => {
     ATTRS.forEach((a) => { const v = el.getAttribute(a); if (v && HU[norm(v)]) el.setAttribute(a, HU[norm(v)]); });
