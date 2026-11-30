@@ -18,5 +18,5 @@ export const CONFIG = {
   // 4) Google Analytics 4. Paste the Measurement ID (starts with "G-") here.
   //    Empty means no analytics and no cookie banner. With an ID, visitors are asked first
   //    and Google Analytics only loads if they accept.
-  GA_MEASUREMENT_ID: '',
+  GA_MEASUREMENT_ID: 'G-TSPYDC24LV',
 };

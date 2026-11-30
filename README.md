@@ -37,7 +37,7 @@ Add `?quality=high` or `?quality=low` to the address to force one or the other.
 
 ## Updating files after launch
 
-The CSS and script links in `index.html`, `js/main.js`, `js/form.js` and `js/consent.js` end in `?v=5.0`. When you change those files, raise the number (e.g. `?v=5.1`) so visitors get the new version instead of an old saved copy.
+The CSS and script links in `index.html`, `js/main.js`, `js/form.js` and `js/consent.js` end in `?v=5.1`. When you change those files, raise the number (e.g. `?v=5.2`) so visitors get the new version instead of an old saved copy.
 
 Do not upload the `.claude` folder; it is only for local previewing.
 
