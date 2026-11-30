@@ -27,6 +27,7 @@ All of these live in `js/config.js`:
 - `assets/data` — the world map, skyline and logo masks the particles are placed from.
 - `vendor/` — Three.js, GSAP and Lenis, stored locally so the site has no outside dependencies.
 - `hu.html` — the Hungarian home page, made from `index.html` (see Languages).
+- `css/legal.css` — the look of the Privacy Policy and Terms pages (same colours and fonts as the home page).
 - `robots.txt`, `sitemap.xml`, `404.html` — for search engines and mistyped addresses. Add any new page to `sitemap.xml`.
 - `assets/img/og-image.jpg` — the picture shown when the link is shared on WhatsApp, LinkedIn or X.
 
@@ -37,7 +38,7 @@ Add `?quality=high` or `?quality=low` to the address to force one or the other.
 
 ## Updating files after launch
 
-The CSS and script links in `index.html`, `js/main.js`, `js/form.js` and `js/consent.js` end in `?v=5.1`. When you change those files, raise the number (e.g. `?v=5.2`) so visitors get the new version instead of an old saved copy.
+The CSS and script links in `index.html`, `js/main.js`, `js/form.js` and `js/consent.js` end in `?v=5.2`. When you change those files, raise the number (e.g. `?v=5.3`) so visitors get the new version instead of an old saved copy.
 
 Do not upload the `.claude` folder; it is only for local previewing.
 

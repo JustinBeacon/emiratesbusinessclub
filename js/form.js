@@ -2,10 +2,10 @@
 // Owns a business  -> industry -> company -> country -> name -> phone
 // Not yet          -> country -> name -> phone
 
-import { CONFIG } from './config.js?v=5.1';
+import { CONFIG } from './config.js?v=5.2';
 import { COUNTRIES as COUNTRIES_EN } from './countries.js';
-import { LANG, t } from './i18n.js?v=5.1';
-import { track } from './consent.js?v=5.1';
+import { LANG, t } from './i18n.js?v=5.2';
+import { track } from './consent.js?v=5.2';
 
 // Country names in the visitor's language (Hungarian names come from the browser).
 const COUNTRIES = (() => {
@@ -15,6 +15,18 @@ const COUNTRIES = (() => {
   return COUNTRIES_EN.map((c) => { let n = c.n; try { n = dn.of(c.c) || c.n; } catch (e) { /* keep English */ } return { ...c, n }; })
     .sort((a, b) => a.n.localeCompare(b.n, 'hu'));
 })();
+
+// Turns what a visitor typed into the number after the country code, so the request always
+// arrives as "+<code> <number>". Handles the usual ways people write their own number:
+// "+971 54 …" or "00971 54 …" (code typed again), "054 …" (local 0), and Hungary's "06 30 …".
+function localNumber(raw, digits, code) {
+  let n = digits;
+  if (n.startsWith('00')) n = n.slice(2);
+  const typedCode = /^\s*(\+|00)/.test(raw);
+  if (code && n.startsWith(code) && (typedCode || n.length - code.length >= 8)) n = n.slice(code.length);
+  if (code === '36' && n.startsWith('06')) n = n.slice(2);
+  return n.replace(/^0+/, '');
+}
 
 const INDUSTRIES = [
   'Technology', 'Real Estate', 'Finance & Investment', 'Trading & Retail', 'E-commerce', 'Hospitality & Tourism',
@@ -137,7 +149,7 @@ export function initJoin({ onOpen, onClose } = {}) {
       const digits = fPhone.value.replace(/\D/g, '');
       if (digits.length < 5 || digits.length > 15) { setError(step, t('Please enter a valid phone number.')); return false; }
       const dial = COUNTRIES.find((c) => c.c === fDial.value);
-      data.phone = `+${dial ? dial.d : ''} ${digits.replace(/^0+/, '')}`;
+      data.phone = `+${dial ? dial.d : ''} ${localNumber(fPhone.value, digits, dial ? String(dial.d) : '')}`;
     }
     setError(step, '');
     return true;

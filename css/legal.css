@@ -1,0 +1,89 @@
+/* Emirates Business Club: Privacy Policy and Terms pages.
+   Same colours, type and buttons as the home page (css/style.css), without the scroll scene. */
+
+@font-face { font-family: "Playfair Display"; src: url("../assets/fonts/playfair-display-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Playfair Display"; src: url("../assets/fonts/playfair-display-latin-ext-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Source Serif 4"; src: url("../assets/fonts/source-serif-4-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Source Serif 4"; src: url("../assets/fonts/source-serif-4-latin-ext-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Jost"; src: url("../assets/fonts/jost-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Jost"; src: url("../assets/fonts/jost-latin-ext-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/jetbrains-mono-latin-ext-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
+:root {
+  --bg: #0a0908;
+  --surface: #12100d;
+  --gold: #c9a35a;
+  --gold-bright: #f1dca6;
+  --text: #f0eadd;
+  --muted: #a59c8a;
+  --dim: #6f6757;
+  --line: rgba(201, 163, 90, 0.18);
+  --line-soft: rgba(240, 234, 221, 0.08);
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --pad: clamp(20px, 5vw, 72px);
+  --gold-grad: linear-gradient(100deg, #b8893c 0%, #f1dca6 38%, #c9a35a 62%, #8a6a2f 100%);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh;
+  background: radial-gradient(70% 40% at 50% 0%, rgba(201, 163, 90, 0.10), transparent 70%), var(--bg);
+  color: var(--text); font: 400 1.0625rem/1.75 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+/* header */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: calc(env(safe-area-inset-top, 0px) + 16px) var(--pad) 16px;
+  background: rgba(10, 9, 8, 0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.nav__logo { display: block; line-height: 0; }
+.nav__logo img { width: clamp(118px, 14vw, 150px); height: auto; }
+.nav__r { display: flex; align-items: center; gap: 0.6rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 1.3rem; border-radius: 999px;
+  font: 500 0.6875rem/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none;
+  color: #171208; background: var(--gold-grad);
+}
+.btn--ghost { color: var(--gold-bright); background: none; box-shadow: inset 0 0 0 1px var(--line); min-width: 44px; padding: 0 1rem; font-family: var(--mono); letter-spacing: 0.1em; }
+@media (hover: hover) and (pointer: fine) { .btn--ghost:hover { box-shadow: inset 0 0 0 1px var(--gold); } }
+
+/* page */
+main { max-width: 760px; margin: 0 auto; padding: clamp(56px, 9vw, 110px) var(--pad) clamp(64px, 9vw, 110px); }
+.hd { margin-bottom: clamp(36px, 5vw, 56px); }
+.hd::before { content: "Emirates Business Club"; display: block; margin-bottom: 1.2rem; font: 400 0.71875rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+h1 { margin: 0; font: 700 clamp(2.4rem, 5vw, 3.6rem)/1.05 var(--serif); letter-spacing: -0.015em; }
+.hd p { margin: 1rem 0 0; font: 400 0.75rem/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+.doc section { padding: 2rem 0; border-top: 1px solid var(--line-soft); }
+.doc section:first-child { border-top: 0; padding-top: 0; }
+h2 { display: flex; gap: 0.9rem; align-items: baseline; margin: 0 0 0.8rem; font: 700 clamp(1.25rem, 2.2vw, 1.5rem)/1.25 var(--serif); }
+h2 b { min-width: 1.8em; font: 400 0.8125rem/1 var(--mono); color: var(--gold); }
+.doc p, .doc li { color: #d6cfc2; }
+.doc p { margin: 0 0 0.9rem; }
+.doc p:last-child { margin-bottom: 0; }
+.doc ul { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.6rem; }
+.doc li::marker { color: var(--gold); }
+.doc a { color: var(--gold-bright); text-underline-offset: 3px; }
+
+/* footer */
+footer {
+  border-top: 1px solid var(--line-soft);
+  padding: 32px var(--pad) calc(env(safe-area-inset-bottom, 0px) + 40px);
+  text-align: center; color: var(--dim); font: 400 0.6875rem/1.6 var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
+}
+footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.6rem; margin-bottom: 0.8rem; }
+footer nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--muted); }
+@media (hover: hover) and (pointer: fine) { footer nav a:hover { color: var(--gold-bright); } }
