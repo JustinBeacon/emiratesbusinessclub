@@ -1,6 +1,7 @@
 // Emirates Business Club: English / Hungarian.
 // The page is written in English. When Hungarian is chosen, every piece of text that has a
 // translation below is swapped in before the animations start.
+// Hungarian also has its own page, hu.html (made from index.html by tools/make-hu.mjs).
 // Hungarian is picked automatically for visitors in Hungary (their device's time zone is
 // Budapest) or whose browser is set to Hungarian. The EN/HU button in the header overrides
 // that, and the choice is remembered. Add ?lang=hu or ?lang=en to the address to test.
@@ -14,6 +15,9 @@ function save(v) {
   try { localStorage.setItem(KEY, v); } catch (e) { /* private mode: the choice just isn't remembered */ }
 }
 function pickLang() {
+  // hu.html is the Hungarian page: it always shows Hungarian, whatever was chosen before.
+  const fixed = document.documentElement.dataset.lang;
+  if (fixed === 'hu' || fixed === 'en') { save(fixed); return fixed; }
   const q = new URLSearchParams(location.search).get('lang');
   if (q === 'hu' || q === 'en') { save(q); return q; }
   const saved = readSaved();
@@ -181,11 +185,12 @@ const HU = {
   'And your phone number?': 'És a telefonszámod?',
   'Country code': 'Országhívószám',
   'Phone number': 'Telefonszám',
-  'Joining opens WhatsApp with your details ready to send to our concierge. By joining you agree to be contacted about your membership and accept the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.': 'A csatlakozással megnyílik a WhatsApp, és az adataid készen állnak, hogy elküldd a concierge-ünknek. A csatlakozással hozzájárulsz, hogy a tagságoddal kapcsolatban felvegyük veled a kapcsolatot, és elfogadod az <a href="privacy-hu.html" target="_blank" rel="noopener">Adatvédelmi tájékoztatót</a>.',
+  'By joining you agree to be contacted about your membership and accept the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.': 'A csatlakozással hozzájárulsz, hogy a tagságoddal kapcsolatban felvegyük veled a kapcsolatot, és elfogadod az <a href="privacy-hu.html" target="_blank" rel="noopener">Adatvédelmi tájékoztatót</a>.',
   'Welcome to the club': 'Üdv a klubban',
   'You\'re in<span id="doneName"></span>.': 'Bent vagy<span id="doneName"></span>.',
-  'Tap <strong>Send</strong> in WhatsApp so our concierge can confirm your spot. Then download the app to set up your profile and meet the network.': 'Küldd el az üzenetet a WhatsAppban, hogy concierge-ünk visszaigazolja a helyed. Utána töltsd le az appot, állítsd be a profilod, és ismerd meg a hálózatot.',
-  "WhatsApp didn't open? Send it here": 'Nem nyílt meg a WhatsApp? Küldd el innen',
+  'Our concierge will be in touch shortly to confirm your spot. Then download the app to set up your profile and meet the network.': 'Concierge-ünk hamarosan jelentkezik, hogy visszaigazolja a helyed. Utána töltsd le az appot, állítsd be a profilod, és ismerd meg a hálózatot.',
+  'Sending…': 'Küldés…',
+  "We couldn't send your details. Please try again.": 'Nem sikerült elküldeni az adataidat. Próbáld újra.',
   'Download on the': 'Letölthető az',
   'App Store': 'App Store-ból',
   'Get it on': 'Szerezd be a',
@@ -218,7 +223,6 @@ const HU = {
   'Education': 'Oktatás',
   'Food & Beverage': 'Élelmiszer és ital',
   'Other': 'Egyéb',
-  'Hello EBC, I would like to join the club.': 'Szia EBC, szeretnék csatlakozni a klubhoz.',
   'Name': 'Név',
   'Phone': 'Telefon',
   'Country': 'Ország',
@@ -244,10 +248,10 @@ export function applyLang() {
     toggle.setAttribute('aria-label', LANG === 'hu' ? 'Switch to English' : 'Váltás magyarra');
     toggle.setAttribute('lang', LANG === 'hu' ? 'en' : 'hu');
     toggle.addEventListener('click', () => {
-      save(LANG === 'hu' ? 'en' : 'hu');
-      const url = new URL(location.href);
-      url.searchParams.delete('lang');
-      location.replace(url.toString());
+      const to = LANG === 'hu' ? 'en' : 'hu';
+      save(to);
+      // English lives at the home page, Hungarian at hu.html (the version Google indexes).
+      location.href = to === 'hu' ? 'hu.html' : './';
     });
   }
   if (LANG !== 'hu') return;

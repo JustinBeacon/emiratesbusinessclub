@@ -8,21 +8,26 @@ All of these live in `js/config.js`:
 
 | Setting | What to paste |
 | --- | --- |
-| `WHATSAPP_NUMBER` | The number join requests go to (digits only, e.g. `971547775023`). The form opens WhatsApp with the visitor's answers ready to send. |
+| `FORMSPREE_URL` | The Formspree form join requests are sent to. Each request arrives in Formspree and by email. |
+| `WHATSAPP_NUMBER` | The club's WhatsApp (digits only, e.g. `971547775023`). Offered as a backup if a join request ever fails to send. |
 | `APP_STORE_URL` | The App Store link. Until then the button is a greyed-out placeholder. |
 | `GOOGLE_PLAY_URL` | The Google Play link. Same as above. |
+| `UMAMI_WEBSITE_ID` | Optional visitor statistics from cloud.umami.is (free, no cookies). Counts visits, `join-open` and `join-sent`. Add a line about it to both privacy pages before switching it on. |
 
 ## Where things are
 
 - `index.html` — all the page text. Elements carry `data-i18n` keys ready for a language switcher.
 - `css/style.css` — colours, type and layout. The palette is at the top under `:root`.
 - `js/scene.js` — the gold particle scene (globe, flight arcs, Dubai at night, logo) and the gold scanner lines behind the whole page.
-- `js/main.js` — loader, smooth scrolling, scroll story and reveals.
-- `js/form.js` — the join questionnaire. The industry list is at the top.
+- `js/main.js` — loader, smooth scrolling, scroll story, reveals and the optional visitor statistics.
+- `js/form.js` — the join questionnaire. The industry list is at the top. Answers are sent to Formspree.
 - `js/i18n.js` — the Hungarian translation. Every English sentence on the page and its Hungarian version. If you change English text in `index.html`, change the matching line here too, or that sentence stays in English on the Hungarian site.
 - `assets/img` — compressed photos, the wordmark and favicon.
 - `assets/data` — the world map, skyline and logo masks the particles are placed from.
 - `vendor/` — Three.js, GSAP and Lenis, stored locally so the site has no outside dependencies.
+- `hu.html` — the Hungarian home page, made from `index.html` (see Languages).
+- `robots.txt`, `sitemap.xml`, `404.html` — for search engines and mistyped addresses. Add any new page to `sitemap.xml`.
+- `assets/img/og-image.jpg` — the picture shown when the link is shared on WhatsApp, LinkedIn or X.
 
 ## Testing the scene quality
 
@@ -31,10 +36,16 @@ Add `?quality=high` or `?quality=low` to the address to force one or the other.
 
 ## Updating files after launch
 
-The CSS and script links in `index.html` and `js/main.js` end in `?v=4.8`. When you change those files, raise the number (e.g. `?v=4.9`) so visitors get the new version instead of an old saved copy.
+The CSS and script links in `index.html`, `js/main.js` and `js/form.js` end in `?v=4.9`. When you change those files, raise the number (e.g. `?v=5.0`) so visitors get the new version instead of an old saved copy.
 
 Do not upload the `.claude` folder; it is only for local previewing.
 
 ## Languages
 
 The site shows Hungarian automatically to visitors whose device is set to the Budapest time zone or to Hungarian, and English to everyone else. The EN/HU button in the header switches and remembers the choice. Add `?lang=hu` or `?lang=en` to the address to test. The Privacy Policy and Terms pages have Hungarian versions (`privacy-hu.html`, `terms-hu.html`) that open the same way. If you change the English legal text, update the Hungarian page too.
+
+The Hungarian home page has its own address, `hu.html`, so Google can list it for Hungarian searches. It is a copy of `index.html` with a Hungarian title and description, so **after any change to `index.html`, run this in the site folder** to refresh it:
+
+```
+node tools/make-hu.mjs
+```

@@ -2,9 +2,9 @@
 // Owns a business  -> industry -> company -> country -> name -> phone
 // Not yet          -> country -> name -> phone
 
-import { CONFIG } from './config.js?v=4.8';
+import { CONFIG } from './config.js?v=4.9';
 import { COUNTRIES as COUNTRIES_EN } from './countries.js';
-import { LANG, t } from './i18n.js?v=4.8';
+import { LANG, t } from './i18n.js?v=4.9';
 
 // Country names in the visitor's language (Hungarian names come from the browser).
 const COUNTRIES = (() => {
@@ -14,6 +14,9 @@ const COUNTRIES = (() => {
   return COUNTRIES_EN.map((c) => { let n = c.n; try { n = dn.of(c.c) || c.n; } catch (e) { /* keep English */ } return { ...c, n }; })
     .sort((a, b) => a.n.localeCompare(b.n, 'hu'));
 })();
+
+// Counts a step in the visitor statistics, when they are switched on in config.js.
+const track = (name) => { try { window.umami && window.umami.track(name); } catch (e) { /* stats are optional */ } };
 
 const INDUSTRIES = [
   'Technology', 'Real Estate', 'Finance & Investment', 'Trading & Retail', 'E-commerce', 'Hospitality & Tourism',
@@ -37,7 +40,7 @@ export function initJoin({ onOpen, onClose } = {}) {
   const list = document.getElementById('countryList');
   const chips = document.getElementById('industryChips');
 
-  const data = { ownsBusiness: null, industry: '', company: '', country: null, name: '', phone: '' };
+  const data = { ownsBusiness: null, industry: '', industryEn: '', company: '', country: null, name: '', phone: '' };
   let current = 'business';
   let lastFocus = null;
 
@@ -51,6 +54,7 @@ export function initJoin({ onOpen, onClose } = {}) {
     b.type = 'button'; b.className = 'chip'; b.textContent = t(name);
     b.addEventListener('click', () => {
       data.industry = t(name);
+      data.industryEn = name;
       chips.querySelectorAll('.chip').forEach((c) => c.classList.toggle('is-selected', c === b));
       setTimeout(next, 180);
     });
@@ -163,27 +167,53 @@ export function initJoin({ onOpen, onClose } = {}) {
     if (target) setTimeout(() => target.focus({ preventScroll: true }), 120);
   }
 
-  // Sends the answers as a ready-to-send WhatsApp message to the club's number.
-  // Opened straight from the tap, so browsers don't block it as a pop-up.
-  function submit() {
-    const lines = [
-      t('Hello EBC, I would like to join the club.'),
-      '',
-      `${t('Name')}: ${data.name}`,
-      `${t('Phone')}: ${data.phone}`,
-      `${t('Country')}: ${data.country.n}`,
-      `${t('Owns a business')}: ${t(data.ownsBusiness ? 'Yes' : 'Not yet')}`,
-    ];
-    if (data.ownsBusiness) lines.push(`${t('Industry')}: ${data.industry}`, `${t('Company')}: ${data.company}`);
-    const url = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
-    document.getElementById('joinWa').href = url;
-    window.open(url, '_blank', 'noopener');
-    document.getElementById('doneName').textContent = ', ' + data.name.split(/\s+/)[0];
-    show('done');
+  // Sends the answers to the club's Formspree inbox. The visitor stays on the page;
+  // if sending fails they can try again or message the club on WhatsApp.
+  const sendError = document.getElementById('joinSendError');
+  let sending = false;
+  async function submit() {
+    if (sending) return;
+    sending = true;
+    nextBtn.disabled = true;
+    nextBtn.textContent = t('Sending…');
+    sendError.textContent = '';
+    // Labels stay in English so every request reads the same in the inbox.
+    const payload = {
+      name: data.name,
+      phone: data.phone,
+      country: COUNTRIES_EN.find((c) => c.c === data.country.c)?.n || data.country.n,
+      owns_business: data.ownsBusiness ? 'Yes' : 'Not yet',
+      industry: data.ownsBusiness ? data.industryEn : '',
+      company: data.ownsBusiness ? data.company : '',
+      language: LANG,
+      _subject: `New EBC join request: ${data.name}`,
+    };
+    try {
+      const res = await fetch(CONFIG.FORMSPREE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(`Formspree ${res.status}`);
+      track('join-sent');
+      document.getElementById('doneName').textContent = ', ' + data.name.split(/\s+/)[0];
+      show('done');
+    } catch (e) {
+      sendError.textContent = t("We couldn't send your details. Please try again.") + ' ';
+      const wa = document.createElement('a');
+      wa.href = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}`;
+      wa.target = '_blank'; wa.rel = 'noopener';
+      wa.textContent = t('Chat with us on WhatsApp');
+      sendError.appendChild(wa);
+      nextBtn.textContent = t('Join the club');
+    } finally {
+      sending = false;
+      nextBtn.disabled = false;
+    }
   }
 
   function next() {
-    if (current === 'done' || !validate(current)) return;
+    if (current === 'done' || sending || !validate(current)) return;
     const f = flow(), i = f.indexOf(current);
     if (i === f.length - 1) submit(); else show(f[i + 1]);
   }
@@ -234,6 +264,7 @@ export function initJoin({ onOpen, onClose } = {}) {
     document.body.classList.add('is-locked');
     requestAnimationFrame(() => dialog.classList.add('is-open'));
     show(current === 'done' ? 'done' : current);
+    track('join-open');
     onOpen && onOpen();
   }
   function close() {

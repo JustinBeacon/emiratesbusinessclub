@@ -1,8 +1,9 @@
 // Emirates Business Club: page behaviour: loader, smooth scroll, scroll story, reveals.
 
-import { applyLang } from './i18n.js?v=4.8';
-import { createScene } from './scene.js?v=4.8';
-import { initJoin } from './form.js?v=4.8';
+import { applyLang } from './i18n.js?v=4.9';
+import { createScene } from './scene.js?v=4.9';
+import { initJoin } from './form.js?v=4.9';
+import { CONFIG } from './config.js?v=4.9';
 
 // Language first, so the animations split the right words.
 applyLang();
@@ -36,6 +37,15 @@ $$('a[href^="#"]').forEach((a) => {
     else target.scrollIntoView();
   });
 });
+
+// ---------- visitor statistics (only when a Umami ID is set in config.js) ----------
+if (CONFIG.UMAMI_WEBSITE_ID) {
+  const s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://cloud.umami.is/script.js';
+  s.dataset.websiteId = CONFIG.UMAMI_WEBSITE_ID;
+  document.head.appendChild(s);
+}
 
 // ---------- join questionnaire ----------
 initJoin({
