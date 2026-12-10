@@ -118,6 +118,8 @@ const HU = {
   'Free': 'Ingyenes',
   'Names and pricing announced soon': 'Nevek és árak hamarosan',
   'New tier': 'Új szint',
+  'A new tier is on its way. Names, perks and pricing are announced soon.': 'Új szint érkezik. A nevek, az előnyök és az árak hamarosan.',
+  'Everything in Free, plus': 'Minden, ami az ingyenesben van, plusz',
   'Announced soon': 'Hamarosan érkezik',
   'Membership tiers compared': 'A tagsági szintek összehasonlítása',
   'Your profile and the member directory': 'Saját profil és tagkereső',

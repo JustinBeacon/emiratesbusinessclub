@@ -1,9 +1,9 @@
 // Emirates Business Club: page behaviour: loader, smooth scroll, scroll story, reveals.
 
-import { applyLang } from './i18n.js?v=5.4';
-import { createScene } from './scene.js?v=5.4';
-import { initJoin } from './form.js?v=5.4';
-import { initConsent } from './consent.js?v=5.4';
+import { applyLang } from './i18n.js?v=5.5';
+import { createScene } from './scene.js?v=5.5';
+import { initJoin } from './form.js?v=5.5';
+import { initConsent } from './consent.js?v=5.5';
 
 // Language first, so the animations split the right words.
 applyLang();
@@ -134,11 +134,10 @@ function setupReveals() {
     autoAlpha: 0, y: 26, duration: 1, ease: EASE, stagger: 0.12,
     scrollTrigger: { trigger: '.results__grid', start: 'top 80%', once: true },
   });
-  gsap.from('.compare__row', {
-    autoAlpha: 0, y: 18, duration: 0.9, ease: EASE, stagger: 0.06,
-    scrollTrigger: { trigger: '#compare', start: 'top 78%', once: true },
+  gsap.from('.tier', {
+    autoAlpha: 0, y: 26, duration: 1, ease: EASE, stagger: 0.12,
+    scrollTrigger: { trigger: '#tiers', start: 'top 80%', once: true },
   });
-  gsap.from('.compare__glow', { autoAlpha: 0, scaleY: 0.86, transformOrigin: '50% 0%', duration: 1.4, ease: EASE, scrollTrigger: { trigger: '#compare', start: 'top 78%', once: true } });
   gsap.from('.founding__num', { autoAlpha: 0, x: -40, duration: 1.3, ease: EASE, scrollTrigger: { trigger: '#founding', start: 'top 80%', once: true } });
   ScrollTrigger.create({
     trigger: '#founding', start: 'top 75%', once: true,

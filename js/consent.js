@@ -3,8 +3,8 @@
 // small banner, and Google Analytics only loads once they press "Accept". "Decline" is
 // remembered, and the "Cookie settings" link in the footer brings the banner back.
 
-import { CONFIG } from './config.js?v=5.4';
-import { LANG, t } from './i18n.js?v=5.4';
+import { CONFIG } from './config.js?v=5.5';
+import { LANG, t } from './i18n.js?v=5.5';
 
 const KEY = 'ebc-cookies';
 const ID = CONFIG.GA_MEASUREMENT_ID;
