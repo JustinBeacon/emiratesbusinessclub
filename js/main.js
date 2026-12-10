@@ -1,9 +1,9 @@
 // Emirates Business Club: page behaviour: loader, smooth scroll, scroll story, reveals.
 
-import { applyLang } from './i18n.js?v=5.8';
-import { createScene } from './scene.js?v=5.8';
-import { initJoin } from './form.js?v=5.8';
-import { initConsent } from './consent.js?v=5.8';
+import { applyLang } from './i18n.js?v=5.9';
+import { createScene } from './scene.js?v=5.9';
+import { initJoin } from './form.js?v=5.9';
+import { initConsent } from './consent.js?v=5.9';
 
 // Language first, so the animations split the right words.
 applyLang();
@@ -95,8 +95,6 @@ function onScroll() {
   hud.classList.toggle('is-off', !inStory);
   document.body.classList.toggle('in-story', inStory);
   document.body.classList.toggle('past-hero', y > vh * 0.75);
-  // After the story, the header steps aside while reading and returns on scroll up.
-  nav.classList.toggle('is-hidden', !inStory && y > lastY && y > vh);
   lastY = y;
 }
 

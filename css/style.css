@@ -145,16 +145,23 @@ main, .footer { position: relative; z-index: 2; }
 
 /* ---------- nav ---------- */
 .nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20; box-sizing: border-box; width: 100%; margin: 0 auto;
   display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
   padding: calc(env(safe-area-inset-top, 0px) + 18px) var(--pad) 18px;
-  transition: transform 500ms var(--ease-out), background-color 300ms ease, box-shadow 300ms ease;
-  background-color: rgba(10, 9, 8, 0); box-shadow: 0 1px 0 rgba(201, 163, 90, 0);
+  border: 1px solid transparent; border-radius: 0; background-color: rgba(10, 9, 8, 0);
+  transition: top 450ms var(--ease-out), width 450ms var(--ease-out), padding 450ms var(--ease-out), border-radius 450ms var(--ease-out),
+    background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
 }
-/* After the hero the bar is solid black with a thin gold line, so nothing slides underneath it. */
-body.past-hero .nav { background-color: #0a0908; box-shadow: 0 1px 0 rgba(201, 163, 90, 0.22); }
-.nav.is-hidden { transform: translateY(-110%); }
-.nav__logo img { height: 34px; width: auto; }
+/* After the hero the bar becomes a floating black pill with a thin gold edge. It stays on screen the whole way down. */
+body.past-hero .nav {
+  top: calc(env(safe-area-inset-top, 0px) + 12px); width: min(1060px, calc(100% - 24px));
+  padding: 8px 10px 8px 26px; border-radius: 999px;
+  background-color: #0a0908; border-color: rgba(201, 163, 90, 0.3); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+}
+body.past-hero .nav__logo img { height: 30px; }
+@media (min-width: 900px) { body.past-hero .nav__logo img { height: 32px; } }
+@media (max-width: 480px) { body.past-hero .nav { padding: 7px 8px 7px 18px; } }
+.nav__logo img { height: 34px; width: auto; transition: height 450ms var(--ease-out); }
 .nav__end { display: flex; align-items: center; gap: 10px; }
 .nav .btn--sm { white-space: nowrap; }
 @media (max-width: 480px) { .nav__more { display: none; } }
