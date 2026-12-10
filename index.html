@@ -55,7 +55,7 @@
   </script>
   <link rel="preload" href="assets/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=5.2">
+  <link rel="stylesheet" href="css/style.css?v=5.3">
 </head>
 <body class="is-loading">
 
@@ -264,13 +264,18 @@
         <p class="lede">Start with a free membership, then unlock more in the app whenever you choose.</p>
       </header>
 
-      <div class="compare" id="compare" role="table" aria-label="Free and paid membership compared">
+      <div class="compare" id="compare" role="table" aria-label="Membership tiers compared">
         <div class="compare__glow" aria-hidden="true"><span class="compare__sheen"></span></div>
+        <div class="compare__glow compare__glow--mid" aria-hidden="true"><span class="compare__sheen"></span></div>
         <div class="compare__row compare__row--head" role="row">
           <span class="compare__label" role="columnheader"><span class="sr-only">What you get</span></span>
           <span class="compare__cell" role="columnheader">
             <span class="mono compare__kicker">Member</span>
             <span class="compare__price">Free</span>
+          </span>
+          <span class="compare__cell compare__cell--mid" role="columnheader">
+            <span class="mono compare__kicker"><svg class="spark" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 1.5l2.4 7.6 7.6 2.4-7.6 2.4L12 21.5l-2.4-7.6L2 11.5l7.6-2.4z" fill="currentColor"/></svg>New tier</span>
+            <span class="compare__price compare__price--soon compare__price--mid">Announced soon</span>
           </span>
           <span class="compare__cell compare__cell--paid" role="columnheader">
             <span class="mono compare__kicker">Paid tiers</span>
@@ -280,50 +285,58 @@
             <div class="compare__row" role="row">
               <span class="compare__label" role="rowheader">Your profile and the member directory</span>
               <span class="compare__cell" role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></span></span>
+              <span class="compare__cell compare__cell--mid" role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></span></span>
               <span class="compare__cell compare__cell--paid" role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></span></span>
             </div>
             <div class="compare__row" role="row">
               <span class="compare__label" role="rowheader">Connect with founders around the world</span>
               <span class="compare__cell" role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></span></span>
+              <span class="compare__cell compare__cell--mid" role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></span></span>
               <span class="compare__cell compare__cell--paid" role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></span></span>
             </div>
             <div class="compare__row" role="row">
               <span class="compare__label" role="rowheader">Upgrade any time in the app</span>
               <span class="compare__cell" role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></span></span>
+              <span class="compare__cell compare__cell--mid" role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></span></span>
               <span class="compare__cell compare__cell--paid" role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></span></span>
             </div>
             <div class="compare__row" role="row">
               <span class="compare__label" role="rowheader">Message founders directly</span>
               <span class="compare__cell" role="cell"><span class="no" aria-hidden="true"></span><span class="sr-only">Not included</span></span>
+              <span class="compare__cell compare__cell--mid" role="cell"><span class="soon" aria-hidden="true">?</span><span class="sr-only">Announced soon</span></span>
               <span class="compare__cell compare__cell--paid" role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></span></span>
             </div>
             <div class="compare__row" role="row">
               <span class="compare__label" role="rowheader">Member discounts</span>
               <span class="compare__cell" role="cell"><span class="no" aria-hidden="true"></span><span class="sr-only">Not included</span></span>
+              <span class="compare__cell compare__cell--mid" role="cell"><span class="soon" aria-hidden="true">?</span><span class="sr-only">Announced soon</span></span>
               <span class="compare__cell compare__cell--paid" role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></span></span>
             </div>
             <div class="compare__row" role="row">
               <span class="compare__label" role="rowheader">Early entry to EBC events</span>
               <span class="compare__cell" role="cell"><span class="no" aria-hidden="true"></span><span class="sr-only">Not included</span></span>
+              <span class="compare__cell compare__cell--mid" role="cell"><span class="soon" aria-hidden="true">?</span><span class="sr-only">Announced soon</span></span>
               <span class="compare__cell compare__cell--paid" role="cell"><span class="yes"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></span></span>
             </div>
             <div class="compare__row compare__row--foot" role="row">
               <span class="compare__label" role="cell"></span>
               <span class="compare__cell" role="cell"><button class="btn btn--ghost" type="button" data-open-join>Join for free</button></span>
+              <span class="compare__cell compare__cell--mid" role="cell"></span>
               <span class="compare__cell compare__cell--paid" role="cell"><button class="btn" type="button" data-open-join>Join free, upgrade later</button></span>
             </div>
       </div>
       </div>
 
       <aside class="founding" id="founding">
-        <div class="founding__sheen" aria-hidden="true"></div>
+        <div class="founding__clip" aria-hidden="true"><div class="founding__sheen"></div></div>
+        <p class="founding__badge mono">Founding 100</p>
         <p class="founding__num" aria-hidden="true">50<span>%</span></p>
         <div class="founding__copy">
-          <p class="eyebrow mono">Founding 100</p>
           <p class="founding__big">50% off, for life.</p>
           <p class="lede">The first 100 members to join a paid tier get 50% off the membership fee, for life.</p>
           <button class="btn" type="button" data-open-join>Claim your place</button>
         </div>
+        <div class="founding__seats" aria-hidden="true"></div>
       </aside>
     </section>
 
@@ -486,6 +499,6 @@
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/SplitText.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script type="module" src="js/main.js?v=5.2"></script>
+  <script type="module" src="js/main.js?v=5.3"></script>
 </body>
 </html>
