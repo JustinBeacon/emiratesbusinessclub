@@ -56,7 +56,7 @@
   </script>
   <link rel="preload" href="assets/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=5.5">
+  <link rel="stylesheet" href="css/style.css?v=5.8">
 </head>
 <body class="is-loading">
 
@@ -264,24 +264,33 @@
           <button class="btn btn--ghost" type="button" data-open-join>Join for free</button>
         </article>
 
-        <article class="tier tier--soon">
-          <p class="mono tier__kicker"><svg class="spark" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 1.5l2.4 7.6 7.6 2.4-7.6 2.4L12 21.5l-2.4-7.6L2 11.5l7.6-2.4z" fill="currentColor"/></svg>New tier</p>
-          <h3 class="tier__price tier__price--soon">Announced soon</h3>
-          <p class="tier__text">A new tier is on its way. Names, perks and pricing are announced soon.</p>
-          <span class="tier__ring" aria-hidden="true">?</span>
+        <article class="tier tier--mid">
+          <p class="mono tier__kicker"><svg class="spark" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 1.5l2.4 7.6 7.6 2.4-7.6 2.4L12 21.5l-2.4-7.6L2 11.5l7.6-2.4z" fill="currentColor"/></svg>Paid</p>
+          <h3 class="tier__price tier__price--soon tier__name">Name revealed soon</h3>
+          <p class="tier__mask" aria-hidden="true">&bull;&bull;&bull;&bull;</p>
+          <span class="sr-only">Price revealed soon</span>
+          <p class="tier__text">A paid tier, priced below Premium. Perks and price are unveiled soon.</p>
+          <p class="mono tier__tease"><span class="tier__dot" aria-hidden="true"></span>Unveiling soon</p>
         </article>
 
-        <article class="tier tier--paid">
-          <p class="mono tier__kicker">Paid tiers</p>
-          <h3 class="tier__price tier__price--soon">Names and pricing announced soon</h3>
-          <p class="tier__lead mono">Everything in Free, plus</p>
-          <ul class="tier__list">
+        <article class="tier tier--prem">
+          <p class="mono tier__kicker"><svg class="spark" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 1.5l2.4 7.6 7.6 2.4-7.6 2.4L12 21.5l-2.4-7.6L2 11.5l7.6-2.4z" fill="currentColor"/></svg>Premium</p>
+          <h3 class="tier__price tier__price--soon tier__name">Name revealed soon</h3>
+          <p class="tier__mask" aria-hidden="true">&bull;&bull;&bull;&bull;&bull;</p>
+          <span class="sr-only">Price revealed soon</span>
+          <p class="tier__text">The premium tier. Perks and price are unveiled soon.</p>
+          <p class="mono tier__tease"><span class="tier__dot" aria-hidden="true"></span>Unveiling soon</p>
+        </article>
+
+        <div class="tiers__perks">
+          <p class="mono tiers__perks-lead">Paid tiers unlock</p>
+          <ul class="tiers__perks-list">
             <li><span class="tier__tick"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Message founders directly</span></li>
             <li><span class="tier__tick"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Member discounts</span></li>
             <li><span class="tier__tick"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Early entry to EBC events</span></li>
           </ul>
           <button class="btn" type="button" data-open-join>Join free, upgrade later</button>
-        </article>
+        </div>
       </div>
       </div>
 
@@ -455,6 +464,6 @@
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/SplitText.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script type="module" src="js/main.js?v=5.5"></script>
+  <script type="module" src="js/main.js?v=5.8"></script>
 </body>
 </html>

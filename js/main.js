@@ -1,9 +1,9 @@
 // Emirates Business Club: page behaviour: loader, smooth scroll, scroll story, reveals.
 
-import { applyLang } from './i18n.js?v=5.5';
-import { createScene } from './scene.js?v=5.5';
-import { initJoin } from './form.js?v=5.5';
-import { initConsent } from './consent.js?v=5.5';
+import { applyLang } from './i18n.js?v=5.8';
+import { createScene } from './scene.js?v=5.8';
+import { initJoin } from './form.js?v=5.8';
+import { initConsent } from './consent.js?v=5.8';
 
 // Language first, so the animations split the right words.
 applyLang();
@@ -94,6 +94,7 @@ function onScroll() {
   const inStory = y < storyEnd - vh * 0.9;
   hud.classList.toggle('is-off', !inStory);
   document.body.classList.toggle('in-story', inStory);
+  document.body.classList.toggle('past-hero', y > vh * 0.75);
   // After the story, the header steps aside while reading and returns on scroll up.
   nav.classList.toggle('is-hidden', !inStory && y > lastY && y > vh);
   lastY = y;
@@ -134,7 +135,7 @@ function setupReveals() {
     autoAlpha: 0, y: 26, duration: 1, ease: EASE, stagger: 0.12,
     scrollTrigger: { trigger: '.results__grid', start: 'top 80%', once: true },
   });
-  gsap.from('.tier', {
+  gsap.from('.tier, .tiers__perks', {
     autoAlpha: 0, y: 26, duration: 1, ease: EASE, stagger: 0.12,
     scrollTrigger: { trigger: '#tiers', start: 'top 80%', once: true },
   });

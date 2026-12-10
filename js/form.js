@@ -2,10 +2,10 @@
 // Owns a business  -> industry -> company -> country -> name -> phone
 // Not yet          -> country -> name -> phone
 
-import { CONFIG } from './config.js?v=5.5';
+import { CONFIG } from './config.js?v=5.8';
 import { COUNTRIES as COUNTRIES_EN } from './countries.js';
-import { LANG, t } from './i18n.js?v=5.5';
-import { track } from './consent.js?v=5.5';
+import { LANG, t } from './i18n.js?v=5.8';
+import { track } from './consent.js?v=5.8';
 
 // Country names in the visitor's language (Hungarian names come from the browser).
 const COUNTRIES = (() => {
