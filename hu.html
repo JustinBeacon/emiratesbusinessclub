@@ -56,7 +56,7 @@
   </script>
   <link rel="preload" href="assets/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=5.9">
+  <link rel="stylesheet" href="css/style.css?v=6.1">
 </head>
 <body class="is-loading">
 
@@ -216,8 +216,13 @@
             <div><dt>Oxford</dt><dd>graduate</dd></div>
           </dl>
           <p class="lede">Kinga J Szabo stands at the intersection of strategic growth, private advisory and high-level business connections across the GCC and internationally.</p>
-          <p class="lede">She has built and run companies in the UAE in commercial printing, defence supply and financial advisory, including a trading company that is an approved supplier to the UAE Armed Forces.</p>
-          <p class="lede">Her vision for the club is built on discretion, exclusivity and meaningful support, guiding industry leaders, business owners and founders as they expand across regional and global markets.</p>
+          <div class="president__more" id="presidentMore">
+            <div class="president__more-inner">
+              <p class="lede">She has built and run companies in the UAE in commercial printing, defence supply and financial advisory, including a trading company that is an approved supplier to the UAE Armed Forces.</p>
+              <p class="lede">Her vision for the club is built on discretion, exclusivity and meaningful support, guiding industry leaders, business owners and founders as they expand across regional and global markets.</p>
+            </div>
+          </div>
+          <button class="link president__toggle" type="button" aria-expanded="false" aria-controls="presidentMore"><span class="t-more">Read more</span><span class="t-less">Read less</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
     </section>
@@ -464,6 +469,6 @@
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/SplitText.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script type="module" src="js/main.js?v=5.9"></script>
+  <script type="module" src="js/main.js?v=6.1"></script>
 </body>
 </html>

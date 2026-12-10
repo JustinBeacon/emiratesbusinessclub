@@ -1,9 +1,9 @@
 // Emirates Business Club: page behaviour: loader, smooth scroll, scroll story, reveals.
 
-import { applyLang } from './i18n.js?v=5.9';
-import { createScene } from './scene.js?v=5.9';
-import { initJoin } from './form.js?v=5.9';
-import { initConsent } from './consent.js?v=5.9';
+import { applyLang } from './i18n.js?v=6.1';
+import { createScene } from './scene.js?v=6.1';
+import { initJoin } from './form.js?v=6.1';
+import { initConsent } from './consent.js?v=6.1';
 
 // Language first, so the animations split the right words.
 applyLang();
@@ -172,7 +172,15 @@ function setupReveals() {
     .from('.president__rule', { scaleX: 0, transformOrigin: '0% 50%', duration: 0.9, ease: EASE }, 1.5)
     .from('.president__sign > div', { autoAlpha: 0, x: -14, duration: 0.9, ease: EASE }, 1.6)
     .from('.president__stats > div', { autoAlpha: 0, y: 22, duration: 0.9, ease: EASE, stagger: 0.12 }, 1.8)
-    .from($$('.lede', copy), { autoAlpha: 0, y: 16, duration: 0.9, ease: EASE, stagger: 0.1 }, 2.0);
+    .from($$('.president__copy > .lede, .president__toggle', copy), { autoAlpha: 0, y: 16, duration: 0.9, ease: EASE, stagger: 0.1 }, 2.0);
+  // The rest of her story opens on request. The page gets taller, so the scroll triggers measure again.
+  const moreBtn = $('.president__toggle'), moreBox = $('#presidentMore');
+  moreBtn.addEventListener('click', () => {
+    const open = moreBtn.getAttribute('aria-expanded') !== 'true';
+    moreBtn.setAttribute('aria-expanded', String(open));
+    moreBox.classList.toggle('is-open', open);
+    setTimeout(() => ScrollTrigger.refresh(), 560);
+  });
 
   // Benefits: the section holds still while each card slides up over the last one.
   const sec = $('#benefits'), cards = $$('.card', sec);

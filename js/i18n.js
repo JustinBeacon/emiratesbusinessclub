@@ -128,6 +128,8 @@ const HU = {
   'The premium tier. Perks and price are unveiled soon.': 'A prémium szint. Az előnyök és az ár hamarosan kiderül.',
   'Paid tiers unlock': 'A fizetős szintek feloldják',
   'Unveiling soon': 'Hamarosan leleplezzük',
+  'Read more': 'Tovább olvasom',
+  'Read less': 'Kevesebb',
   'Announced soon': 'Hamarosan érkezik',
   'Membership tiers compared': 'A tagsági szintek összehasonlítása',
   'Your profile and the member directory': 'Saját profil és tagkereső',

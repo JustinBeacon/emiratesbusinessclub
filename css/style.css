@@ -279,8 +279,8 @@ section { position: relative; }
 .benefits.is-pinned .card .tag { margin-top: 0; }
 
 /* ---------- president ---------- */
-.president { padding: clamp(110px, 18vh, 220px) var(--pad); overflow: hidden; }
-.president__grid { position: relative; display: grid; gap: clamp(48px, 7vw, 120px); align-items: center; }
+.president { padding: clamp(72px, 11vh, 120px) var(--pad); overflow: hidden; }
+.president__grid { position: relative; display: grid; gap: clamp(28px, 5vw, 80px); align-items: center; }
 .president__media { position: relative; max-width: 560px; }
 .president__frame { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 3px; box-shadow: 0 0 90px rgba(201, 163, 90, 0.2); }
 .president__frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; will-change: transform; }
@@ -293,27 +293,47 @@ section { position: relative; }
 .president__veil { display: none; position: absolute; inset: -1px; z-index: 2; background: #0f0d0a; transform-origin: 50% 0; will-change: transform; pointer-events: none; }
 .js .president__veil { display: block; }
 .president__glow { position: absolute; inset: -34%; will-change: transform, opacity; background: radial-gradient(closest-side, rgba(241, 220, 166, 0.34), rgba(201, 163, 90, 0.12) 50%, transparent 76%); pointer-events: none; }
-.president__quote { position: relative; margin: 0.4rem 0 0; padding: 0; }
+.president__quote { position: relative; margin: 0; padding: 0; }
 .president__quote p {
   font-family: var(--serif); font-weight: 700; margin: 0;
-  font-size: clamp(2.5rem, 4.6vw + 0.6rem, 5.6rem); line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance;
+  font-size: clamp(1.9rem, 2.5vw + 0.9rem, 3.5rem); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance;
   background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--gold);
   padding-bottom: 0.08em;
 }
-.president__mark { display: block; font-family: var(--serif); font-weight: 700; font-size: clamp(5rem, 8vw, 9rem); line-height: 0.6; height: 0.45em; color: var(--gold-deep); margin-left: -0.04em; }
-.president__sign { display: flex; align-items: center; gap: 1.4rem; margin-top: clamp(1.8rem, 3vw, 2.8rem); }
+.president__mark { display: block; font-family: var(--serif); font-weight: 700; font-size: clamp(3.4rem, 5vw, 5.6rem); line-height: 0.6; height: 0.45em; color: var(--gold-deep); margin-left: -0.04em; }
+.president__sign { display: flex; align-items: center; gap: 1.2rem; margin-top: clamp(1.1rem, 1.8vw, 1.6rem); }
 .president__rule { flex: 0 0 clamp(36px, 5vw, 72px); height: 1px; background: var(--gold); }
 .president__name { font-family: var(--serif); font-weight: 700; font-size: clamp(1.5rem, 1.2vw + 1.1rem, 2.1rem); margin: 0 0 0.35rem; }
 .president__role { color: var(--muted); margin: 0; }
-.president__stats { display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 64px); margin: clamp(2.2rem, 4vw, 3.4rem) 0 0.6rem; padding: clamp(1.6rem, 2.4vw, 2.2rem) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.president__stats { display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 56px); margin: clamp(1.2rem, 2vw, 1.8rem) 0 clamp(1rem, 1.6vw, 1.4rem); padding: clamp(1rem, 1.6vw, 1.4rem) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .president__stats div { max-width: 15rem; }
-.president__stats dt { font-family: var(--serif); font-weight: 700; font-size: clamp(2.4rem, 2.6vw + 1.2rem, 3.8rem); line-height: 1; color: var(--gold-bright); }
-.president__stats dd { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
-.president .lede { max-width: 52ch; }
+.president__stats dt { font-family: var(--serif); font-weight: 700; font-size: clamp(2rem, 1.6vw + 1.2rem, 2.9rem); line-height: 1; color: var(--gold-bright); }
+.president__stats dd { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
+.president .lede { max-width: 52ch; margin-top: 0; }
+.president .lede + .lede { margin-top: 1rem; }
+@media (max-width: 560px) {
+  .president__stats { flex-wrap: nowrap; gap: 20px; }
+  .president__stats div { flex: 1 1 0; min-width: 0; max-width: none; }
+  .president__stats dd { font-size: 0.84rem; }
+}
+@media (max-width: 979px) {
+  .president__frame { aspect-ratio: 4 / 3; }
+  .president__frame img { object-position: 50% 16%; }
+}
+/* The rest of her story folds away until you ask for it. */
+.president__more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 500ms var(--ease-out); }
+.president__more-inner { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s linear 500ms; padding-top: 0; }
+.president__more.is-open { grid-template-rows: 1fr; }
+.president__more.is-open .president__more-inner { visibility: visible; transition-delay: 0s; padding-top: 1rem; }
+.president__toggle { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.1rem; background: none; border: 0; padding: 0.4rem 0; cursor: pointer; font: inherit; color: var(--gold-bright); }
+.president__toggle svg { transition: transform 400ms var(--ease-out); }
+.president__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.president__toggle .t-less, .president__toggle[aria-expanded="true"] .t-more { display: none; }
+.president__toggle[aria-expanded="true"] .t-less { display: inline; }
 @media (min-width: 980px) {
-  .president { min-height: 100vh; display: flex; align-items: center; }
+  .president { display: flex; align-items: center; }
   .president__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); width: 100%; }
-  .president__frame { aspect-ratio: auto; height: min(78vh, 760px); }
+  .president__frame { aspect-ratio: auto; height: min(62vh, 560px); }
 }
 
 /* ---------- track record ---------- */
@@ -605,4 +625,5 @@ body.is-loading .cookies, body.is-locked .cookies { opacity: 0; pointer-events: 
   .scroll-hint span, .founding.is-in .founding__sheen { animation: none; }
   .founding, .founding__num, .founding__seats, .tier__kicker .spark, .tier__name, .tier__mask, .tier__dot, .tier--prem { animation: none; }
   .step, .step.is-active { transform: none; }
+  .president__more, .president__toggle svg { transition: none; }
 }
