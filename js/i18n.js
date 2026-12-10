@@ -89,9 +89,9 @@ const HU = {
   'Your call': 'Te döntesz',
 
   // president
-  'President and Founder': 'Elnök és alapító',
+  'President': 'Elnök',
   'I was not built to give up.': 'Nem arra születtem, hogy feladjam.',
-  'President and Founder, Emirates Business Club': 'Elnök és alapító, Emirates Business Club',
+  'President, Emirates Business Club': 'Elnök, Emirates Business Club',
   'years of executive leadership in the UAE': 'év vezetői tapasztalat az Emírségekben',
   'graduate': 'ahol diplomát szerzett',
   'Kinga J Szabo stands at the intersection of strategic growth, private advisory and high-level business connections across the GCC and internationally.': 'Kinga J Szabo munkája a stratégiai növekedés, a magántanácsadás és a magas szintű üzleti kapcsolatok metszéspontjában áll, az Öböl-menti országokban és nemzetközi szinten egyaránt.',
@@ -155,7 +155,7 @@ const HU = {
   'A panel conversation': 'Panelbeszélgetés',
   'Members in discussion': 'Tagok beszélgetés közben',
   'Members gathered at an event': 'Tagok egy rendezvényen',
-  'Kinga J Szabo, President and Founder of Emirates Business Club': 'Kinga J Szabo, az Emirates Business Club elnöke és alapítója',
+  'Kinga J Szabo, President of Emirates Business Club': 'Kinga J Szabo, az Emirates Business Club elnöke',
 
   // final call and footer
   'Your seat is waiting': 'Már vár a helyed',

@@ -1,9 +1,9 @@
 // Emirates Business Club: page behaviour: loader, smooth scroll, scroll story, reveals.
 
-import { applyLang } from './i18n.js?v=5.3';
-import { createScene } from './scene.js?v=5.3';
-import { initJoin } from './form.js?v=5.3';
-import { initConsent } from './consent.js?v=5.3';
+import { applyLang } from './i18n.js?v=5.4';
+import { createScene } from './scene.js?v=5.4';
+import { initJoin } from './form.js?v=5.4';
+import { initConsent } from './consent.js?v=5.4';
 
 // Language first, so the animations split the right words.
 applyLang();
@@ -62,7 +62,7 @@ setLoad(0.7, 2.2);
 let scene = null;
 const story = $('#story');
 const chapters = $$('.chapter', story);
-const hud = $('#hud'), hudLabel = $('#hudLabel'), hudRail = $('#hudRail'), hudCoord = $('#hudCoord'), hudStat = $('#hudStat');
+const hud = $('#hud'), hudRail = $('#hudRail');
 const nav = $('#nav');
 let marks = [], storyEnd = 0, vh = innerHeight;
 
@@ -89,14 +89,6 @@ function onScroll() {
     scene.setStage(s);
     // Past the story the dust fades back so the content is easy to read.
     scene.setDim(1 - 0.35 * smooth(storyEnd - vh * 0.5, storyEnd + vh * 0.6, y));
-  }
-  const idx = Math.min(chapters.length - 1, Math.round(s));
-  if (idx !== lastChapter) {
-    lastChapter = idx;
-    const c = chapters[idx];
-    hudLabel.textContent = c.dataset.label;
-    hudCoord.textContent = c.dataset.coord;
-    hudStat.textContent = c.dataset.stat;
   }
   hudRail.style.transform = `scaleY(${Math.min(1, y / Math.max(1, storyEnd - vh))})`;
   const inStory = y < storyEnd - vh * 0.9;
@@ -154,25 +146,35 @@ function setupReveals() {
   });
   gsap.from('#founding', { autoAlpha: 0, y: 28, duration: 1, ease: EASE, scrollTrigger: { trigger: '#founding', start: 'top 85%', once: true } });
 
-  // President: a staged entrance. Portrait, then the quote, then her name and figures.
+  // President: a staged entrance. The veil lifts off the portrait, then the quote, her name and figures.
+  // One driver per effect (GSAP), and only transforms and opacity move, so nothing fights or stalls.
   const frame = $('#presidentFrame');
   const quote = splitLines($('#presidentQuote'));
   const copy = $('.president__copy');
-  gsap.timeline({ scrollTrigger: { trigger: '#president', start: 'top 62%', once: true }, onComplete: () => frame.classList.add('is-lit') })
-    .from('#presidentGhost', { autoAlpha: 0, duration: 1.6, ease: 'power2.out' }, 0)
-    .fromTo(frame, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'power4.inOut' }, 0.1)
-    .fromTo($('img', frame), { scale: 1.3 }, { scale: 1.04, duration: 2.2, ease: EASE }, 0.1)
-    .fromTo('.president__glow', { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 2.2, ease: EASE }, 0.5)
-    .fromTo('.president__shine', { xPercent: -160 }, { xPercent: 260, duration: 1.5, ease: 'power2.inOut' }, 1.2)
-    .from($('.eyebrow', copy), { autoAlpha: 0, y: 14, duration: 0.8, ease: EASE }, 0.7)
+  const portrait = $('img', frame);
+  gsap.set(portrait, { scale: 1.18 });
+  gsap.set('.president__shine', { xPercent: -160, skewX: -16 });
+  const loopShine = () => {
+    frame.classList.add('is-lit');
+    const shine = gsap.timeline({ repeat: -1, repeatDelay: 5.5, paused: true })
+      .fromTo('.president__shine', { xPercent: -160 }, { xPercent: 260, duration: 1.8, ease: 'sine.inOut' });
+    const glow = gsap.to('.president__glow', { opacity: 0.62, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true });
+    // They only run while the portrait is on screen.
+    ScrollTrigger.create({
+      trigger: '#president', start: 'top bottom', end: 'bottom top',
+      onToggle: (self) => { if (self.isActive) { shine.play(); glow.play(); } else { shine.pause(); glow.pause(); } },
+    });
+  };
+  gsap.timeline({ scrollTrigger: { trigger: '#president', start: 'top 62%', once: true }, onComplete: loopShine })
+    .to('.president__veil', { scaleY: 0, duration: 1.4, ease: 'power4.inOut' }, 0.1)
+    .to(portrait, { scale: 1.03, duration: 2.2, ease: EASE }, 0.1)
+    .fromTo('.president__glow', { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 0.9, scale: 1, duration: 2.2, ease: EASE }, 0.5)
     .from('.president__mark', { autoAlpha: 0, scale: 0.6, transformOrigin: '0% 100%', duration: 0.9, ease: EASE }, 0.85)
     .from(quote.lines, { yPercent: 115, duration: 1.2, ease: EASE, stagger: 0.12 }, 0.95)
     .from('.president__rule', { scaleX: 0, transformOrigin: '0% 50%', duration: 0.9, ease: EASE }, 1.5)
     .from('.president__sign > div', { autoAlpha: 0, x: -14, duration: 0.9, ease: EASE }, 1.6)
     .from('.president__stats > div', { autoAlpha: 0, y: 22, duration: 0.9, ease: EASE, stagger: 0.12 }, 1.8)
     .from($$('.lede', copy), { autoAlpha: 0, y: 16, duration: 0.9, ease: EASE, stagger: 0.1 }, 2.0);
-  // Her name drifts slowly behind the section.
-  gsap.fromTo('#presidentGhost', { xPercent: 6 }, { xPercent: -22, ease: 'none', scrollTrigger: { trigger: '#president', start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
 
   // Benefits: the section holds still while each card slides up over the last one.
   const sec = $('#benefits'), cards = $$('.card', sec);

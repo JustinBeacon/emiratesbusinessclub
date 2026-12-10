@@ -170,12 +170,9 @@ main, .footer { position: relative; z-index: 2; }
 /* ---------- HUD ---------- */
 .hud { position: fixed; z-index: 10; inset: 0; pointer-events: none; color: var(--dim); transition: opacity 500ms ease; }
 .hud.is-off { opacity: 0; }
-.hud__label { position: absolute; left: var(--pad); bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); }
 .hud__rail { position: absolute; right: calc(var(--pad) * 0.5); top: 50%; width: 1px; height: 120px; margin-top: -60px; background: var(--line-soft); }
 .hud__rail span { display: block; width: 100%; height: 100%; background: var(--gold); transform: scaleY(0); transform-origin: top; }
-.hud__read { position: absolute; right: var(--pad); bottom: calc(env(safe-area-inset-bottom, 0px) + 88px); text-align: right; display: none; flex-direction: column; gap: 0.35rem; }
-@media (min-width: 900px) { .hud__read { display: flex; } }
-@media (max-width: 899px) { .hud__label { display: none; } .hud__rail { display: none; } }
+@media (max-width: 899px) { .hud__rail { display: none; } }
 
 /* ---------- story ---------- */
 .chapter {
@@ -273,25 +270,19 @@ section { position: relative; }
 
 /* ---------- president ---------- */
 .president { padding: clamp(110px, 18vh, 220px) var(--pad); overflow: hidden; }
-.president__ghost {
-  position: absolute; top: clamp(40px, 8vh, 110px); left: 0; margin: 0; white-space: nowrap; pointer-events: none;
-  font-family: var(--serif); font-weight: 700; font-size: clamp(5rem, 17vw, 17rem); line-height: 1; letter-spacing: -0.02em;
-  color: transparent; -webkit-text-stroke: 1px rgba(201, 163, 90, 0.2); will-change: transform;
-}
 .president__grid { position: relative; display: grid; gap: clamp(48px, 7vw, 120px); align-items: center; }
 .president__media { position: relative; max-width: 560px; }
-.president__frame { position: relative; overflow: hidden; aspect-ratio: 4 / 5; clip-path: inset(0 0 0 0); border-radius: 3px; box-shadow: 0 0 90px rgba(201, 163, 90, 0.2); }
-.president__frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transform: scale(1.06); filter: saturate(0.9) contrast(1.05); }
+.president__frame { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 3px; box-shadow: 0 0 90px rgba(201, 163, 90, 0.2); }
+.president__frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; will-change: transform; }
 .president__shine {
-  position: absolute; z-index: 1; top: -20%; bottom: -20%; left: 0; width: 45%; pointer-events: none;
+  position: absolute; z-index: 1; top: -20%; bottom: -20%; left: 0; width: 45%; pointer-events: none; opacity: 0; will-change: transform;
   background: linear-gradient(100deg, transparent, rgba(255, 240, 205, 0.34), transparent);
-  transform: translateX(-160%) skewX(-16deg);
 }
-.president__frame.is-lit .president__shine { animation: portrait-shine 7s var(--ease-in-out) 3s infinite; }
-@keyframes portrait-shine { 0% { transform: translateX(-160%) skewX(-16deg); } 22%, 100% { transform: translateX(260%) skewX(-16deg); } }
-.president__frame.is-lit + .president__glow, .president__media:has(.is-lit) .president__glow { animation: portrait-glow 6s ease-in-out infinite; }
-@keyframes portrait-glow { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
-.president__glow { position: absolute; inset: -34%; background: radial-gradient(closest-side, rgba(241, 220, 166, 0.34), rgba(201, 163, 90, 0.12) 50%, transparent 76%); pointer-events: none; }
+.president__frame.is-lit .president__shine { opacity: 1; }
+/* The portrait is revealed by a veil that lifts. Only transforms and opacity move, so it stays smooth. */
+.president__veil { display: none; position: absolute; inset: -1px; z-index: 2; background: #0f0d0a; transform-origin: 50% 0; will-change: transform; pointer-events: none; }
+.js .president__veil { display: block; }
+.president__glow { position: absolute; inset: -34%; will-change: transform, opacity; background: radial-gradient(closest-side, rgba(241, 220, 166, 0.34), rgba(201, 163, 90, 0.12) 50%, transparent 76%); pointer-events: none; }
 .president__quote { position: relative; margin: 0.4rem 0 0; padding: 0; }
 .president__quote p {
   font-family: var(--serif); font-weight: 700; margin: 0;
@@ -618,7 +609,7 @@ body.is-loading .cookies, body.is-locked .cookies { opacity: 0; pointer-events: 
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .scroll-hint span, .founding.is-in .founding__sheen, .president__frame.is-lit .president__shine, .president__media:has(.is-lit) .president__glow { animation: none; }
+  .scroll-hint span, .founding.is-in .founding__sheen { animation: none; }
   .founding, .founding__num, .founding__seats, .compare__kicker .spark, .compare__price--mid, .compare .soon { animation: none; }
   .step, .step.is-active { transform: none; }
 }

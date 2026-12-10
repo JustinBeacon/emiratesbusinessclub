@@ -49,13 +49,13 @@
     "founder": {
       "@type": "Person",
       "name": "Kinga J Szabo",
-      "jobTitle": "President and Founder"
+      "jobTitle": "President"
     }
   }
   </script>
   <link rel="preload" href="assets/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=5.3">
+  <link rel="stylesheet" href="css/style.css?v=5.4">
 </head>
 <body class="is-loading">
 
@@ -91,12 +91,7 @@
 
   <!-- Chapter read-out, in the spirit of an instrument panel -->
   <aside class="hud" id="hud" aria-hidden="true">
-    <div class="hud__label mono" id="hudLabel">The world's founders</div>
     <div class="hud__rail"><span id="hudRail"></span></div>
-    <div class="hud__read mono" id="hudRead">
-      <span id="hudCoord">00.0000° N · 00.0000° E</span>
-      <span id="hudStat">Membership · Free to join</span>
-    </div>
   </aside>
 
   <main id="top">
@@ -104,9 +99,8 @@
     <!-- ============ STORY (the particles change shape as you scroll) ============ -->
     <section class="story" id="story" aria-label="Introduction">
 
-      <div class="chapter chapter--hero" data-stage="0" data-label="The world's founders" data-coord="Earth · 195 countries" data-stat="Membership · Free to join">
+      <div class="chapter chapter--hero" data-stage="0">
         <div class="chapter__copy">
-          <p class="eyebrow mono reveal" data-i18n="hero.eyebrow">Free to join · App launching soon</p>
           <h1 class="display split" data-i18n="hero.title">Your private network for the world's <em>founders.</em></h1>
           <p class="lede reveal" data-i18n="hero.lede">Emirates Business Club is a private social network for business owners and founders. Build your profile, meet people across borders, and start the conversations that move your business forward.</p>
           <div class="hero__actions reveal">
@@ -114,26 +108,23 @@
             <a class="link" href="#membership" data-i18n="hero.secondary">See membership</a>
           </div>
         </div>
-        <div class="scroll-hint mono reveal" aria-hidden="true"><span></span>Scroll</div>
       </div>
 
-      <div class="chapter chapter--right" data-stage="1" data-label="All roads" data-coord="25.2048° N · 55.2708° E" data-stat="Destination · Dubai">
+      <div class="chapter chapter--right" data-stage="1">
         <div class="chapter__copy">
-          <p class="eyebrow mono">Connection</p>
           <h2 class="display display--md split" data-i18n="c2.title">From every continent, <em>one meeting point.</em></h2>
           <p class="lede" data-i18n="c2.lede">Founders build alone in thousands of cities. The club gives them one place to find each other, wherever they started.</p>
         </div>
       </div>
 
-      <div class="chapter chapter--top" data-stage="2" data-label="The home of the club" data-coord="Business Bay · Dubai" data-stat="Anchored in Dubai">
+      <div class="chapter chapter--top" data-stage="2">
         <div class="chapter__copy">
-          <p class="eyebrow mono">Home</p>
           <h2 class="display display--md split" data-i18n="c3.title">Anchored in Dubai. <em>Open to the world.</em></h2>
           <p class="lede" data-i18n="c3.lede">A curated community with its home in the Emirates and its members everywhere.</p>
         </div>
       </div>
 
-      <div class="chapter chapter--bottom" data-stage="3" data-label="Emirates Business Club" data-coord="Est. Dubai" data-stat="Founding 100 · 50% off for life">
+      <div class="chapter chapter--bottom" data-stage="3">
         <div class="chapter__copy chapter__copy--center">
           <h2 class="sr-only">Emirates Business Club</h2>
           <p class="lede lede--lg" data-i18n="c5.lede">Free to join<br>Upgrade only when you want more.</p>
@@ -146,7 +137,6 @@
     <section class="benefits" id="benefits">
       <div class="benefits__pin">
         <header class="benefits__head">
-          <p class="eyebrow mono">Why join</p>
           <h2 class="display display--md">Built for people who <em>build.</em></h2>
         </header>
         <div class="benefits__stack" id="benefitsStack">
@@ -196,20 +186,19 @@
 
     <!-- ============ PRESIDENT ============ -->
     <section class="president" id="president">
-      <p class="president__ghost" aria-hidden="true" id="presidentGhost">Kinga J Szabo</p>
       <div class="president__grid">
         <div class="president__media">
           <div class="president__glow" aria-hidden="true"></div>
           <div class="president__frame" id="presidentFrame">
+            <span class="president__veil" aria-hidden="true"></span>
             <span class="president__shine" aria-hidden="true"></span>
             <picture>
               <source media="(max-width: 700px)" srcset="assets/img/president-sm.webp">
-              <img src="assets/img/president.webp" alt="Kinga J Szabo, President and Founder of Emirates Business Club" width="1122" height="1400" loading="lazy" decoding="async">
+              <img src="assets/img/president.webp" alt="Kinga J Szabo, President of Emirates Business Club" width="1122" height="1400" loading="lazy" decoding="async">
             </picture>
           </div>
         </div>
         <div class="president__copy">
-          <p class="eyebrow mono">President and Founder</p>
           <blockquote class="president__quote">
             <span class="president__mark" aria-hidden="true">&ldquo;</span>
             <p id="presidentQuote">I was not built to give up.</p>
@@ -218,7 +207,7 @@
             <span class="president__rule" aria-hidden="true"></span>
             <div>
               <h2 class="president__name">Kinga J Szabo</h2>
-              <p class="mono president__role">President and Founder, Emirates Business Club</p>
+              <p class="mono president__role">President, Emirates Business Club</p>
             </div>
           </div>
           <dl class="president__stats">
@@ -235,7 +224,6 @@
     <!-- ============ TRACK RECORD ============ -->
     <section class="results" id="results">
       <header class="section-head">
-        <p class="eyebrow mono">Track record</p>
         <h2 class="display display--md">Results, <em>not promises.</em></h2>
         <p class="lede">Before the club, our team spent years taking businesses into the UAE market. Two of them:</p>
       </header>
@@ -259,7 +247,6 @@
     <section class="membership" id="membership">
       <div class="membership__top">
       <header class="section-head">
-        <p class="eyebrow mono">Membership</p>
         <h2 class="display display--md">Free to join. <em>Upgrade when you're ready.</em></h2>
         <p class="lede">Start with a free membership, then unlock more in the app whenever you choose.</p>
       </header>
@@ -343,7 +330,6 @@
     <!-- ============ MOMENTS ============ -->
     <section class="moments" id="moments">
       <header class="section-head">
-        <p class="eyebrow mono">Moments</p>
         <h2 class="display display--md">Moments from <em>the club.</em></h2>
         <p class="lede">A look at the people, rooms and conversations behind Emirates Business Club.</p>
       </header>
@@ -373,7 +359,6 @@
 
     <!-- ============ FINAL CTA ============ -->
     <section class="finale" id="join">
-      <p class="eyebrow mono">Your seat is waiting</p>
       <h2 class="display">Join free. <em>Take your place.</em></h2>
       <p class="lede">Create your free membership today. It takes under a minute.</p>
       <button class="btn btn--lg" type="button" data-open-join>Join for free</button>
@@ -499,6 +484,6 @@
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/SplitText.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script type="module" src="js/main.js?v=5.3"></script>
+  <script type="module" src="js/main.js?v=5.4"></script>
 </body>
 </html>
