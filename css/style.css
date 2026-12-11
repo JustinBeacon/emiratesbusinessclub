@@ -272,11 +272,15 @@ section { position: relative; }
 .benefits.is-pinned { padding: 0; }
 .benefits.is-pinned .benefits__pin { height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
 .benefits.is-pinned .benefits__head { margin-bottom: 0; }
-.benefits.is-pinned .benefits__stack { position: relative; display: block; padding: 0; width: min(520px, 86vw); height: clamp(420px, 60vh, 520px); margin: clamp(20px, 3.5vh, 40px) auto 0; }
-.benefits.is-pinned .card { position: absolute; inset: 0; width: 100%; will-change: transform; box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.55); }
+/* All cards share one grid cell, so the deck is as tall as its longest card and no tag or line is ever cut off (Hungarian runs longer). */
+.benefits.is-pinned .benefits__stack { position: relative; display: grid; padding: 0; width: min(520px, 86vw); margin: clamp(18px, 3vh, 40px) auto 0; }
+.benefits.is-pinned .card { position: relative; grid-area: 1 / 1; width: 100%; will-change: transform; box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.55); }
 .benefits.is-pinned .card__photo { flex: 0 0 auto; aspect-ratio: 2 / 1; }
 .benefits.is-pinned .card__body { justify-content: center; padding: clamp(18px, 2vw, 28px) clamp(24px, 2.6vw, 40px) clamp(22px, 2.4vw, 34px); }
 .benefits.is-pinned .card .tag { margin-top: 0; }
+/* Shorter laptop screens: a wider, flatter photo keeps head, card and tag inside the screen. */
+@media (max-height: 860px) { .benefits.is-pinned .card__photo { aspect-ratio: 2.5 / 1; } .benefits.is-pinned .card h3 { font-size: clamp(1.3rem, 0.9vw + 0.95rem, 1.7rem); margin-bottom: 0.55rem; } .benefits.is-pinned .card p { margin-bottom: 1.1rem; } }
+@media (max-height: 740px) { .benefits.is-pinned .card__photo { aspect-ratio: 3.2 / 1; } .benefits.is-pinned .card p { font-size: 0.92rem; } }
 
 /* ---------- president ---------- */
 .president { padding: clamp(72px, 11vh, 120px) var(--pad); overflow: hidden; }
@@ -488,6 +492,12 @@ section { position: relative; }
 /* ---------- finale + footer ---------- */
 .finale { padding: clamp(140px, 24vh, 300px) var(--pad); text-align: center; }
 .finale .lede { margin: 1.6rem auto 2.6rem; }
+/* Phones: the closing call to action sits close under the photos instead of floating in empty space. */
+@media (max-width: 899px) {
+  .moments { padding-bottom: clamp(36px, 6vh, 56px); }
+  .finale { padding-top: clamp(56px, 8vh, 80px); padding-bottom: clamp(88px, 12vh, 120px); }
+  .finale .lede { margin: 1.2rem auto 2rem; }
+}
 .footer {
   padding: clamp(64px, 9vw, 120px) var(--pad) calc(env(safe-area-inset-bottom, 0px) + 36px);
   background: #000; color: var(--muted); font-size: 0.98rem;

@@ -1,9 +1,9 @@
 // Emirates Business Club: page behaviour: loader, smooth scroll, scroll story, reveals.
 
-import { applyLang } from './i18n.js?v=6.1';
-import { createScene } from './scene.js?v=6.1';
-import { initJoin } from './form.js?v=6.1';
-import { initConsent } from './consent.js?v=6.1';
+import { applyLang } from './i18n.js?v=6.4';
+import { createScene } from './scene.js?v=6.4';
+import { initJoin } from './form.js?v=6.4';
+import { initConsent } from './consent.js?v=6.4';
 
 // Language first, so the animations split the right words.
 applyLang();

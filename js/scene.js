@@ -716,6 +716,10 @@ export async function createScene(canvas, { reducedMotion = false } = {}) {
     camera.aspect = w / h; camera.updateProjectionMatrix();
     fit.halfH = Math.tan((camera.fov * DEG) / 2) * camera.position.z;
     fit.halfW = fit.halfH * camera.aspect;
+    // where the text of the globe chapter starts, so the zoomed globe can stay clear of it
+    const rc = document.querySelector('.chapter--right .chapter__copy');
+    const tl = rc ? rc.getBoundingClientRect().left : w * 0.58;
+    fit.textL = Math.min(0.9, Math.max(0.3, tl / Math.max(1, w)));
     mat.uniforms.uAspect.value = camera.aspect;
     bgMat.uniforms.uRes.value.set(w * dpr, h * dpr);
     bgMat.uniforms.uDpr.value = dpr;
@@ -786,11 +790,18 @@ export async function createScene(canvas, { reducedMotion = false } = {}) {
     const heroScale = wide ? Math.min(1.45, fit.halfH * 0.74) : Math.min(fit.halfW * 0.8, fit.halfH * 0.42);
     const heroX = wide ? fit.halfW * 0.48 : 0;
     const heroY = wide ? -0.02 : -fit.halfH * 0.52;
-    const zoomScale = wide ? Math.min(fit.halfH * 0.98, fit.halfW * 0.66) : fit.halfW * 1.0;
+    let zoomScale = wide ? Math.min(fit.halfH * 0.98, fit.halfW * 0.66) : fit.halfW * 1.0;
+    // on wide screens the zoomed globe sits left of the chapter text: its right edge stops short of where the text begins
+    let zoomX = -fit.halfW * 0.2;
+    if (wide) {
+      const limit = fit.halfW * (2 * fit.textL - 1) - fit.halfW * 0.15;
+      zoomScale = Math.min(zoomScale, (limit + fit.halfW) / 2);
+      zoomX = Math.min(zoomX, limit - zoomScale);
+    }
     const zoomY = wide ? -fit.halfH * 0.2 : -fit.halfH * 0.4;
     const gs = lerp(heroScale, zoomScale, g);
     shared.uGScale.value = gs;
-    shared.uGOffset.value.set(lerp(heroX, wide ? -fit.halfW * 0.2 : 0, g), lerp(heroY, zoomY, g), 0);
+    shared.uGOffset.value.set(lerp(heroX, wide ? zoomX : 0, g), lerp(heroY, zoomY, g), 0);
 
     const globeVis = state.intro * (1 - sm(1.0, 1.45, s));
     atmo.position.copy(shared.uGOffset.value);
